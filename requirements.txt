@@ -1,0 +1,8 @@
+# Install a CUDA-enabled PyTorch build separately for your H100.
+numpy>=1.26
+PyYAML>=6.0
+sentencepiece>=0.2.0
+tqdm>=4.66
+sacrebleu>=2.4
+datasets>=3.0
+mtdata[hf,xlsx]==0.5.1

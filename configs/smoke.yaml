@@ -1,0 +1,30 @@
+model:
+  d_model: 128
+  n_heads: 4
+  n_layers_per_module: 1
+  ff_multiplier: 2.0
+  max_seq_len: 64
+  h_cycles: 2
+  l_cycles: 3
+  bp_min_steps: 2
+  bp_max_steps: 5
+  credit_warmup_ratio: 0.20
+  gradient_checkpointing: false
+  tie_embeddings: true
+data:
+  train_dir: data/processed/train
+  valid_dir: data/processed/valid
+  tokenizer_model: data/tokenizer/hrm_koen.model
+  micro_batch_size: 2
+  eval_batch_size: 2
+  num_workers: 0
+train:
+  output_dir: runs/smoke
+  max_steps: 10
+  grad_accum_steps: 1
+  learning_rate: 0.0003
+  warmup_steps: 2
+  eval_every: 5
+  save_every: 5
+  log_every: 1
+  compile: false

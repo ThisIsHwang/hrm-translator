@@ -1,0 +1,43 @@
+model:
+  # About 86M parameters with a 32k vocabulary and tied embeddings.
+  d_model: 768
+  n_heads: 12
+  n_layers_per_module: 4
+  ff_multiplier: 4.0
+  max_seq_len: 512
+  dropout: 0.0
+  h_cycles: 2
+  l_cycles: 3
+  bp_min_steps: 2
+  bp_max_steps: 5
+  credit_warmup_ratio: 0.20
+  gradient_checkpointing: true
+  tie_embeddings: true
+
+data:
+  train_dir: data/processed/train
+  valid_dir: data/processed/valid
+  tokenizer_model: data/tokenizer/hrm_koen.model
+  micro_batch_size: 8
+  eval_batch_size: 8
+  bucket_size_multiplier: 100
+  num_workers: 4
+  pad_to_multiple: 8
+train:
+  output_dir: runs/hrm_koen_small
+  seed: 42
+  max_steps: 20000
+  grad_accum_steps: 8
+  learning_rate: 0.0003
+  min_learning_rate: 0.00003
+  warmup_steps: 1000
+  weight_decay: 0.1
+  beta1: 0.9
+  beta2: 0.95
+  grad_clip: 1.0
+  log_every: 10
+  eval_every: 500
+  eval_batches: 100
+  save_every: 500
+  keep_last_checkpoints: 3
+  compile: false
